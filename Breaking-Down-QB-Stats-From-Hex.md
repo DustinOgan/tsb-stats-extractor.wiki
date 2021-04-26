@@ -49,12 +49,20 @@ Rushing Tds : 16
 
 Passing attempts is calculated by the sum of two values, the Pass Attempts (base) field and the Passing Touchdowns field. Referencing the formula below the Touchdowns field represents two different values depending on the operation that is used on it. For each factor of 4 represented by the Touchdowns value, we have 1 Actual Touchdown.  
 
-The second number represented by the touchdowns value is harder to determine. It is referring to the value of the remainder value when the TouchDowns value is divided by 4. This operation is typically done using the modulus(%) operator. This remainder number is then multiplied by 256 to represent any values over 256. 256 is the limit of the highest number one Hex position can represent.  Lets take a few examples below:
+The second number represented by the touchdowns value is harder to determine. It is referring to the remainder value when the Touchdowns value is divided by 4. This operation is typically done using the modulus(%) operator. This remainder is then multiplied by 256 to represent any values over 256. The value 256 is the limit of the highest number one Hex position can represent.  
+
+So to represent a number larger than 256, you would typically choose a value to represent the multiplier of how many factors of 256 were represented.
+
+Lets take a few examples below:
 
 That makes the final attempts formula 
-`Pass Attempts value + ((the Remainder of Passing Toucdowns /  4) * 256)
+```
+Pass Attempts value + ((the Remainder of (Passing Touchdowns /  4)) * 256)
+
 or simplified 
-`Pass Attempts + ((Passing Touchdowns % 4) * 256)
+
+Pass Attempts + ((Passing Touchdowns % 4) * 256)
+```
 
 **Example1**
 
@@ -84,7 +92,7 @@ Determine total attempts(2) = 229 + 0
 Total Attempts = 229
 ```
 
-
+Original Reference Formula from jstout
 ```
 x7AE = Passing Attempts (x00 to xFF) (Passing Attempts + Modifier displayed)
 x7B0 = Passing TDs and Passing Attempts Modifier (x00 to xFF)
