@@ -1,5 +1,6 @@
 Original Notes by 'jstout' from tecmobowl.org forums:
-`Buffalo Bills Info:
+
+```
 QB1:
 x7AE = Passing Attempts (x00 to xFF) (Passing Attempts + Modifier displayed)
 x7AF = Passing Completions (x00 to xFF) (Passing Completions + Modifier displayed)
@@ -941,4 +942,5 @@ x868 = Defensive Pass Yards Allowed Modifier (x00 to xFF)
 x869 = Defensive Rush Yards Allowed (x00 to xFF) (Rush Yards Allowed + Modifier is displayed)
 x86A = Defensive Rush Yards Allowed Modifier (x00 to xFF)
        x00 = Modifier 256 * 0
-       x01 = Modifier 256 * 1 ...`
+       x01 = Modifier 256 * 1 ...
+```
